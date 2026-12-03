@@ -39,4 +39,15 @@ class RegisterPageLocators:
     # Ошибка «Некорректный пароль»
     PASSWORD_ERROR = (By.XPATH, "//p[text()='Некорректный пароль']")
     
+class ConstructorPageLocators:
+    # Вкладки
+    BUNS_TAB = (By.XPATH, "//span[text()='Булки']")
+    SAUCES_TAB = (By.XPATH, "//span[text()='Соусы']")
+    FILLINGS_TAB = (By.XPATH, "//span[text()='Начинки']")
+    
+    # Заголовки разделов (чтобы проверить, что скролл сработал)
+    BUNS_HEADER = (By.XPATH, "//h2[text()='Булки']")
+    SAUCES_HEADER = (By.XPATH, "//h2[text()='Соусы']")
+    FILLINGS_HEADER = (By.XPATH, "//h2[text()='Начинки']")
+    
     
