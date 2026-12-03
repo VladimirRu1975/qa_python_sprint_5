@@ -15,5 +15,9 @@ class LoginPageLocators:
     PASSWORD_INPUT = (By.NAME, "Пароль")
     # Кнопка «Войти» на форме
     LOGIN_BUTTON = (By.XPATH, "//button[text()='Войти']")
+    # Ссылка «Зарегистрироваться»
+    REGISTER_LINK = (By.XPATH, "//a[@href='/register']")
+    # Ссылка «Восстановить пароль»
+    FORGOT_PASSWORD_LINK = (By.XPATH, "//a[@href='/forgot-password']")
     
     
