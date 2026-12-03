@@ -7,6 +7,8 @@ class MainPageLocators:
     PERSONAL_ACCOUNT_BUTTON = (By.XPATH, "//p[text()='Личный Кабинет']")
     # Кнопка «Оформить заказ» (появляется после входа)
     MAKE_ORDER_BUTTON = (By.XPATH, "//button[text()='Оформить заказ']")
+    # Кнопка «Выход» в личном кабинете
+    LOGOUT_BUTTON = (By.XPATH, "//button[text()='Выход']")
 
 class LoginPageLocators:
     # Поле ввода Email
