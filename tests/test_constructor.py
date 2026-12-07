@@ -10,21 +10,24 @@ class TestConstructor:
         (ConstructorPageLocators.BUNS_TAB, ConstructorPageLocators.BUNS_HEADER)
     ])
     def test_switch_tabs(self, driver, tab_locator, header_locator):
-        # Ждем загрузки страницы
         WebDriverWait(driver, 5).until(
             EC.visibility_of_element_located(ConstructorPageLocators.BUNS_TAB)
         )
         
-        # Кликаем по вкладке (через JS, чтобы обойти перекрытие)
+        # Если проверяем Булки (они активны по умолчанию), сначала переключимся на Соусы
+        if tab_locator == ConstructorPageLocators.BUNS_TAB:
+            driver.execute_script("arguments[0].click();", driver.find_element(*ConstructorPageLocators.SAUCES_TAB))
+            WebDriverWait(driver, 5).until(EC.visibility_of_element_located(ConstructorPageLocators.SAUCES_HEADER))
+
+        # Кликаем по нужной вкладке
         tab = driver.find_element(*tab_locator)
         driver.execute_script("arguments[0].click();", tab)
         
-        # Ждем, пока появится нужный заголовок раздела
+        # Ждем, пока появится заголовок раздела
         WebDriverWait(driver, 5).until(
             EC.visibility_of_element_located(header_locator)
         )
         
-        # Проверяем, что заголовок отображается
         assert driver.find_element(*header_locator).is_displayed()
     
     
